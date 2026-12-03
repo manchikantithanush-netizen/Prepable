@@ -1,0 +1,222 @@
+STUDY APP — UI STYLE & COMPONENT REPORT
+========================================
+
+Purpose
+-------
+Use this document as the source of truth when extending the UI. The visual
+language is a clean, tactile "soft brutalist" study dashboard: off-white
+canvas, white surfaces, crisp near-black outlines, saturated functional
+accents, rounded geometry, and physical button depth. Avoid gradients, blur,
+glass effects, delicate low-contrast borders, or generic Material elevation.
+
+
+1. DESIGN PRINCIPLES
+--------------------
+- Keep the page airy and information-led. Use a warm off-white page behind
+  white components.
+- Components have solid 2 px near-black outlines and noticeably rounded
+  corners. Borders are an important part of the design, not decoration.
+- Primary actions feel tactile through a hard, offset black base/shadow.
+- Accent colors communicate function/status. Do not add extra hues casually.
+- Labels are compact, uppercase, and letter-spaced. Most body copy stays in
+  sentence case.
+- Use Material icons sparingly: small, simple outline icons paired with text.
+
+
+2. COLOR TOKENS
+---------------
+Token                 Hex        Intended use
+ink                   #1B1B1F    Primary text, all solid outlines, black fills
+page                  #FAF9FD    App/page canvas
+card                  #FFFFFF    Cards, unselected controls, inverse text
+blue                  #2659FF    Primary action, active/default selection, slider fill
+lime                  #C1F100    Positive grade/status, selected Physics-style state
+coral                 #CE282F    Destructive action, weighting/status alert
+muted                 #9F9FA3    Secondary text, disabled foreground/border
+mutedFill             #E8E7EB    Quiet selected state / neutral emphasis
+disabledFill          #EEEEEE    Disabled or in-progress button fill
+track                 #E7E5EA    Slider rail
+
+Foreground rule for filled pills: use ink on light fills (lime, mutedFill,
+white) and white on dark fills (blue, coral, ink). Current implementation
+switches to ink above luminance 0.55.
+
+
+3. TYPOGRAPHY
+-------------
+Fonts are bundled locally and must remain the preferred families:
+
+- Display/headline family: Space Grotesk
+  Available weights: 600 Semibold, 700 Bold.
+- Body/interface family: Hanken Grotesk
+  Available weights: 400 Regular, 500 Medium, 600 Semibold, 700 Bold.
+- Scores/number-like UI use Hanken Grotesk with tabular figures; do not add a
+  different mono font.
+
+Text token        Family          Weight  Size  Line height  Tracking  Use
+displayHero        Space Grotesk   700     52    72 px        -0.8 px   Major score/KPI
+pageTitle          Space Grotesk   700     32    40 px        -0.4 px   Page titles
+sectionHeader      Space Grotesk   600     24    28 px        -0.3 px   Section headings
+cardTitle          Space Grotesk   600     18    22 px         0        Card/item titles
+body               Hanken Grotesk  400     15    22 px         0        Main explanatory copy
+bodyMedium         Hanken Grotesk  500     15    22 px         0        Emphasized body copy
+button             Hanken Grotesk  700     14    ~16 px       +0.6 px  Button labels
+caption            Hanken Grotesk  600     12    16 px        +0.8 px  Eyebrows, labels, metadata
+tabular            Hanken Grotesk  700     20    26 px        +0.2 px  Scores/numeric metrics
+
+Default text color is ink. Muted explanatory text and card micro-labels use
+muted. Button labels, card labels, and most pill labels are uppercase.
+
+
+4. LAYOUT & SPACING
+-------------------
+- Mobile page inset: 20 px left/right, 18 px top, 32 px bottom (inside safe
+  area).
+- Standard vertical gap between major cards: 14 px.
+- Intro rhythm: 6 px eyebrow-to-title; 8 px title-to-body; 18 px body-to-card.
+- Within cards, typical header-to-content gap: 12 px.
+- Compact component gaps: 8 px in Wrap rows and icon-to-label spacing.
+- Buttons in a stack: 12 px vertical gap.
+- Prefer 4/6/8/12/14/16/18/20/32 px increments; do not introduce arbitrary
+  density without a reason.
+- Use a scrolling single-column layout on narrow screens. Components may wrap;
+  do not force horizontally clipped controls.
+
+
+5. SURFACES & CARDS
+-------------------
+AppBox card specification:
+- Fill: card (#FFFFFF)
+- Border: 2 px solid ink (#1B1B1F)
+- Corner radius: 18 px
+- No conventional drop shadow
+- Interior padding: 16 px left/right, 14 px top, 16 px bottom
+- Optional header: uppercase caption in muted. An optional trailing caption
+  aligns to the right.
+
+Use these cards to group related controls or data. Avoid nesting outlined
+cards inside outlined cards unless the hierarchy truly needs it.
+
+
+6. BUTTONS
+----------
+Shared button geometry:
+- 12 px corner radius
+- 2 px solid border
+- Internal padding: 16 px horizontal, 14 px vertical
+- Text: uppercase button token; max two lines; centered
+- Icon size: 18 px; 8 px gap from text
+- Use full available width when the action is a primary card action.
+
+Primary button
+- Face fill: blue; label/icon: white; border: ink.
+- Hard black base: a duplicate black face is offset 4 px downward.
+- Resting face begins 1 px from the top of its stack.
+- Hover: face shifts up 1 px from rest.
+- Press: face travels downward by 3 px, approaching the base.
+- Motion: 90 ms, easeOut.
+- Use for the one most important forward/commit action in an area.
+
+Secondary button
+- Face fill: white; label/icon: ink; border: ink.
+- Same hard base, 3 px deep.
+- Hover: shift up 1 px; press: travel down the full 3 px.
+- Use for neutral/alternative actions.
+
+Destructive button
+- Resting: white fill, coral label/icon and coral 2 px border; black base.
+- Hover/pressed: coral fill, white label/icon, black border.
+- Use only for irreversible/reset/delete flows; pair with appropriate
+  confirmation UX when the action affects user data.
+
+Busy/disabled button
+- disabledFill background; muted text/icon.
+- No solid border/base. Instead use a muted dashed outline with 12 px radius.
+- It is non-interactive.
+
+
+7. PILLS, FILTERS & STATUS BADGES
+---------------------------------
+Subject pill (interactive segmented choice)
+- Fully rounded: radius 999 px; white when unselected.
+- 2 px ink outline.
+- Padding: 12 px horizontal, 8 px vertical.
+- Contains an 8 px circular dot, then an 8 px gap, then uppercase caption.
+- Selected fill can be blue, lime, ink, or mutedFill. Apply the foreground
+  contrast rule above. Animate changes in 140 ms easeOut.
+
+Filter pill
+- Fully rounded dashed ink outline, 1.6 px stroke.
+- Padding: 12 px horizontal, 8 px vertical.
+- 14 px add icon, 4 px gap, then uppercase caption.
+
+Status pill
+- Fully rounded radius (999 px), 2 px ink outline.
+- Padding: 12 px horizontal, 7 px vertical.
+- Grade: lime fill.
+- Term: ink fill, white text, with an 8 px lime dot and 8 px gap.
+- Weight: coral fill, white text.
+- Meta: white fill, 14 px outline book icon and 6 px gap.
+- Trend: white fill, 14 px lime check-circle icon and 6 px gap; preserve the
+  supplied sentence case in its text.
+
+
+8. DASHED OUTLINE LANGUAGE
+--------------------------
+Used only for low-emphasis controls and disabled/in-progress states.
+- Rounded-rectangle path follows the component radius.
+- Dash: 5 px; gap: 4 px.
+- Normal stroke: 1.6 px.
+- Filter uses ink; disabled/busy uses muted.
+- Do not use dashed borders for primary calls to action or ordinary cards.
+
+
+9. SLIDER
+---------
+- Gesture area: 44 px tall.
+- Rail: 14 px high, track fill, fully rounded, 2 px ink border.
+- Active fill: blue, 10 px high, aligned inside the rail.
+- Thumb: 28 x 28 px white circle, 2 px ink border.
+- Thumb has a crisp black shadow/base: 0 px horizontal / 2 px vertical /
+  0 blur. No soft shadow.
+- Values clamp to 0-100%. Use a caption to communicate the value/context.
+
+
+10. ICONOGRAPHY & MOTION
+------------------------
+- Use built-in Material icons in outlined/rounded forms where available.
+- Typical sizes: 14 px in pills/metadata, 18 px in buttons.
+- Icons inherit the semantic foreground color of their control.
+- Motion is short and functional: 90 ms button press/hover, 140 ms selection
+  fill changes, both easeOut. Avoid looping decoration or long transitions.
+
+
+11. IMPLEMENTATION CHECKLIST FOR NEW SCREENS
+--------------------------------------------
+- Start with page background #FAF9FD and 20 px horizontal page padding.
+- Use Space Grotesk only for large headings/KPIs; use Hanken Grotesk elsewhere.
+- Build sections in white AppBox-style cards, 2 px ink outline, 18 px radius.
+- Keep one clear blue primary action; use coral only for destructive/weighting
+  semantics and lime for positive/achievement status.
+- Preserve thick outlines and tactile offset depth on actionable buttons.
+- Make compact labels uppercase with the caption token; do not uppercase long
+  explanatory copy or trend statements.
+- Ensure interactive items have at least the existing padded hit areas and
+  semantic labels/roles.
+- Check wrapping at small widths: pills should flow into new rows; long button
+  labels can use up to two centered lines.
+
+
+12. SOURCE OF TRUTH
+-------------------
+The live Flutter tokens/components are in:
+- lib/ui/app_colors.dart
+- lib/ui/app_text.dart
+- lib/ui/app_button.dart
+- lib/ui/app_box.dart
+- lib/ui/app_pill.dart
+- lib/ui/app_slider.dart
+- lib/ui/dashed_border.dart
+
+When this report conflicts with implementation, update the report alongside
+the component change so future agents can reliably use it.
