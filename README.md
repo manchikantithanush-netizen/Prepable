@@ -1,4 +1,4 @@
-# studyapp
+# Prepable
 
 A new Flutter project.
 
